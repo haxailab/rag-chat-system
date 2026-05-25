@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Chat System</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 840px; margin: 48px auto; padding: 0 20px; }
+    textarea, input, button { font: inherit; width: 100%; box-sizing: border-box; }
+    textarea { min-height: 120px; padding: 12px; }
+    input { padding: 10px; margin-bottom: 12px; }
+    button { padding: 12px; cursor: pointer; }
+    pre { white-space: pre-wrap; background: #f5f5f5; padding: 16px; }
+  </style>
+</head>
+<body>
+  <h1>RAG Chat System</h1>
+  <input id="apiUrl" placeholder="https://YOUR_API_ID.execute-api.YOUR_REGION.amazonaws.com/prod/chat">
+  <textarea id="question" placeholder="Ask a question..."></textarea>
+  <button id="send">Send</button>
+  <pre id="output"></pre>
+  <script>
+    document.getElementById('send').addEventListener('click', async () => {
+      const apiUrl = document.getElementById('apiUrl').value.trim();
+      const question = document.getElementById('question').value.trim();
+      const output = document.getElementById('output');
+      output.textContent = 'Loading...';
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+      output.textContent = JSON.stringify(await response.json(), null, 2);
+    });
+  </script>
+</body>
+</html>
+
